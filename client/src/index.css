@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
+
+/* Fallback for Roobert if not available locally, we'll use a standard geometric sans */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Colors - Core */
+  --clay-cream: #faf9f7;
+  --clay-black: #000000;
+  --clay-white: #ffffff;
+  
+  /* Neutral Scale */
+  --clay-silver: #9f9b93;
+  --clay-charcoal-warm: #55534e;
+  --clay-charcoal-dark: #333333;
+
+  /* Borders & Surfaces */
+  --clay-border-oat: #dad4c8;
+  --clay-border-oat-light: #eee9df;
+  --clay-border-cool: #e6e8ec;
+  --clay-focus-ring: rgb(20, 110, 245);
+
+  /* Swatch Palette */
+  --swatch-matcha-300: #84e7a5;
+  --swatch-matcha-600: #078a52;
+  --swatch-slushie-500: #3bd3fd;
+  --swatch-lemon-400: #f8cc65;
+  --swatch-lemon-500: #fbbd41;
+  --swatch-ube-300: #c1b0ff;
+  --swatch-ube-800: #43089f;
+  --swatch-pomegranate-400: #fc7981;
+  --swatch-blueberry-800: #01418d;
+  --swatch-slushie-100: #e8f9ff;
+
+  /* Shadows */
+  --clay-shadow: rgba(0,0,0,0.1) 0px 1px 1px, rgba(0,0,0,0.04) 0px -1px 1px inset, rgba(0,0,0,0.05) 0px -0.5px 1px;
+  --clay-hover-shadow: rgb(0,0,0) -7px 7px;
+  
+  /* Typography */
+  --font-primary: 'Roobert', 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--clay-cream);
+  color: var(--clay-black);
+  font-family: var(--font-primary);
+  font-feature-settings: "ss03" 1, "ss10" 1, "ss11" 1, "ss12" 1;
+  overflow: hidden; /* Canvas will take full screen */
+  user-select: none; /* Prevent text selection while drawing */
+}
+
+/* Typography Utilities */
+.heading {
+  font-feature-settings: "ss01" 1, "ss03" 1, "ss10" 1, "ss11" 1, "ss12" 1;
+  font-weight: 600;
+}
+
+/* Clay System Components */
+.clay-card {
+  background: var(--clay-white);
+  border: 1px solid var(--clay-border-oat);
+  border-radius: 24px;
+  box-shadow: var(--clay-shadow);
+}
+
+.clay-button {
+  background: transparent;
+  color: var(--clay-black);
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clay-button:hover {
+  background: var(--clay-charcoal-dark);
+  color: var(--clay-white);
+  transform: rotateZ(-8deg) translateY(-20%);
+  box-shadow: var(--clay-hover-shadow);
+}
+
+.clay-button.active {
+  background: var(--swatch-matcha-600);
+  color: var(--clay-white);
+  border: 1px solid var(--clay-border-oat);
+}
+
+/* Swatch hover variants */
+.clay-button.hover-slushie:hover { background: var(--swatch-slushie-500); color: var(--clay-black); transform: none; box-shadow: none; }
+.clay-button.hover-lemon:hover  { background: var(--swatch-lemon-500);  color: var(--clay-black); transform: none; box-shadow: none; }
+.clay-button.hover-matcha:hover { background: var(--swatch-matcha-600); color: var(--clay-white); transform: none; box-shadow: none; }
+.clay-button.hover-ube:hover    { background: var(--swatch-ube-800);    color: var(--clay-white); transform: none; box-shadow: none; }
+.clay-button.hover-pomegranate:hover { background: var(--swatch-pomegranate-400); color: var(--clay-black); transform: none; box-shadow: none; }
